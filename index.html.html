@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Grishna ❤️</title>
+    <style>
+        :root {
+            --primary: #ff4a75;
+            --bg-grad: linear-gradient(135deg, #ffeef2 0%, #fff0f5 100%);
+            --shadow: 0 15px 35px rgba(255, 74, 117, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-grad);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Flower Petals */
+        .petal {
+            position: absolute;
+            background: #ffb7c5;
+            border-radius: 150% 0 150% 150%;
+            opacity: 0.7;
+            animation: float 8s infinite linear;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(-10%) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Card Container */
+        .proposal-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px 35px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.4s ease;
+        }
+
+        /* Page Layout Control */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .highlight-name {
+            background: linear-gradient(to right, #ff4a75, #ff758c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.4rem;
+            display: block;
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        /* Button Settings */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 80px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 14px 35px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        .btn-next, .btn-yes {
+            background: linear-gradient(135deg, #ff4a75 0%, #ff758c 100%);
+            color: white;
+            box-shadow: 0 6px 15px rgba(255, 74, 117, 0.3);
+        }
+
+        .btn-next:hover, .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 74, 117, 0.4);
+        }
+
+        .btn-no {
+            background: #f0f0f5;
+            color: #666;
+            border: 1px solid #e2e2e9;
+        }
+
+        /* Success Messages */
+        .celebration-txt {
+            font-size: 1.5rem;
+            color: #d11a47;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+        
+        .emoji-large {
+            font-size: 4rem;
+            display: block;
+            margin-top: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="proposal-card">
+        
+        <!-- STEP 1: The Compliments Screen -->
+        <div id="page1" class="page active">
+            <h1>For My Grishna 🌸</h1>
+            <p>you aree sosososo prettyyy i louveeeee yu smile you body speciallyyyy your tummy heheheheh</p>
+            <div class="btn-group">
+                <button class="btn btn-next" onclick="showPage('page2')">Next ➡️</button>
+            </div>
+        </div>
+
+        <!-- STEP 2: The Anniversary Story Screen -->
+        <div id="page2" class="page">
+            <h1>Our 1 Year ❤️</h1>
+            <p>We have beeennn together for 1 years  although we fight hehehe and we sometime hehe ykik soo yeaaa j bhayeni i louve uuuuu hehehehehehe soooo i wanted to sayyyy...</p>
+            <div class="btn-group">
+                <button class="btn btn-next" onclick="showPage('page3')">Next ➡️</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: The Proposal Dashboard -->
+        <div id="page3" class="page">
+            <div id="contentArea">
+                <h1>I love you soooo much <span class="highlight-name">Grishna 🌸</span></h1>
+                <p id="promptText" style="font-weight: 605; font-size: 1.4rem;">Will you marry me?</p>
+                
+                <div class="btn-group">
+                    <button class="btn btn-yes" id="yesBtn" onclick="handleYes()">Yes!</button>
+                    <button class="btn btn-no" id="noBtn" onclick="handleNo()">No</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let noClickCount = 0;
+
+        // Ambient Floating Petals
+        function createFlowerPetals() {
+            const petalCount = 25;
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.width = Math.random() * 15 + 10 + 'px';
+                petal.style.height = Math.random() * 15 + 10 + 'px';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+                document.body.appendChild(petal);
+            }
+        }
+        createFlowerPetals();
+
+        // Control transitions smoothly between stages
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Logic for 'No' options actions
+        function handleNo() {
+            noClickCount++;
+            const promptText = document.getElementById('promptText');
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+
+            if (noClickCount === 1) {
+                promptText.innerHTML = "<strong>pleaseeeeeeeeee</strong> 🥺";
+                yesBtn.style.transform = "scale(1.35)";
+                noBtn.style.transform = "scale(0.85)";
+            } 
+            else if (noClickCount >= 2) {
+                promptText.innerHTML = `<span style="color: var(--primary); display:block; font-weight:bold; margin-top:15px; font-size:1.3rem;">" bhagwan ksm no cross no sign ahahahahahahah "</span>`;
+                noBtn.style.display = "none";
+                yesBtn.style.transform = "scale(1.65)";
+                yesBtn.style.width = "100%";
+            }
+        }
+
+        // Logic for 'Yes' options actions
+        function handleYes() {
+            const contentArea = document.getElementById('contentArea');
+
+            contentArea.innerHTML = `
+                <div class="celebration-txt">
+                    yayayayayayayayayaya we are married eheheheheheheh
+                </div>
+                <span class="emoji-large">🤭🙈❤️</span>
+            `;
+            
+            // Flower explosion cascade effect
+            setInterval(() => {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.background = '#ff4a75';
+                petal.style.width = '12px';
+                petal.style.height = '12px';
+                petal.style.animationDuration = '3s';
+                document.body.appendChild(petal);
+            }, 80);
+        }
+    </script>
+</body>
+</html>
